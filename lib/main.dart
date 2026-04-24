@@ -1,24 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_clean_arc_workout/data/repositories/user_repo_impl.dart';
-import 'package:flutter_clean_arc_workout/domain/repositories/user_repo.dart';
-import 'package:flutter_clean_arc_workout/domain/usecases/get_user.dart';
-import 'package:flutter_clean_arc_workout/presentation/screens/user_screen.dart';
+import 'package:flutter_clean_arc_workout/core/network/api_service.dart';
+import 'package:flutter_clean_arc_workout/data/data_source/product_data_source_impl.dart';
+import 'package:flutter_clean_arc_workout/domain/repository/product_repo.dart';
+import 'package:flutter_clean_arc_workout/domain/use_case/get_products.dart';
+import 'package:flutter_clean_arc_workout/presentation/screens/product_screen.dart';
 
-import 'core/network/api_service.dart';
+import 'core/di/get_it.dart';
+import 'data/data_source/product_data_source.dart';
+import 'data/repository/product_repo_impl.dart';
 
 void main(){
-  ApiService service = ApiService();
-  final repository = UserRepoImpl(service);
-   GetUser getUser = GetUser(repository);
-  runApp(MaterialApp(home: MyApp(getUser: getUser)));
+  // final ApiService apiService = ApiService();
+  // final dataSource = ProductDataSourceImpl(apiService);
+  // final repo = ProductRepoImpl(dataSource);
+  // GetProducts getProducts = GetProducts(repo);
+   init();
+  runApp(MaterialApp(home: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
-  final GetUser getUser;
-  const MyApp({super.key, required this.getUser});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return UserScreen(getUser: getUser);
+    return ProductScreen();
   }
 }
+
+
